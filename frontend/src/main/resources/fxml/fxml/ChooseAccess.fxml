@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ChooseAccessController"
+            stylesheets="@../css/paytrace.css"
+            styleClass="dashboard-root">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="PayTrace" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="nav-user"/>
+            <Button text="Logout" styleClass="logout-button" onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    styleClass="content-scroll">
+            <content>
+                <VBox styleClass="content-area" spacing="20">
+                    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                    <VBox spacing="4">
+                        <Label text="Choose Your Access" styleClass="page-title"/>
+                        <Label text="Enter an access code you already have, or request access to a vendor."
+                               styleClass="page-subtitle"/>
+                    </VBox>
+
+                    <!-- ENTER EXISTING CODE -->
+                    <VBox styleClass="import-card" spacing="12">
+                        <Label text="I have a 4-digit code" styleClass="card-title"/>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <TextField fx:id="codeInput" promptText="Enter 4-digit code"
+                                       prefWidth="200"/>
+                            <Button text="Enter Dashboard" styleClass="primary-button"
+                                    onAction="#enterWithCode"/>
+                        </HBox>
+                        <Label fx:id="codeErrorLabel" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+
+                    <!-- REQUEST NEW ACCESS -->
+                    <VBox styleClass="import-card" spacing="12">
+                        <Label text="I need to request access" styleClass="card-title"/>
+                        <Label text="Select a vendor and fill in your details."
+                               styleClass="field-hint" wrapText="true"/>
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="Vendor:" prefWidth="80"/>
+                            <ComboBox fx:id="targetBox" prefWidth="300"/>
+                        </HBox>
+
+                        <Label text="Address"/>
+                        <TextField fx:id="addressField" promptText="Your full address"/>
+                        <Label text="Job / Occupation"/>
+                        <TextField fx:id="jobField" promptText="Your job or occupation"/>
+                        <Label text="Phone"/>
+                        <TextField fx:id="phoneField" promptText="Your phone number"/>
+                        <Label text="Bank Account Number (used for payment matching)"/>
+                        <TextField fx:id="accountNumberField"
+                                   promptText="Any unique identifier (e.g. ACC-12345)"/>
+                        <Label text="Additional Info (optional)"/>
+                        <TextField fx:id="extraField"
+                                   promptText="Anything else the vendor should know"/>
+
+                        <Button text="Submit Request" styleClass="primary-button"
+                                maxWidth="Infinity" onAction="#submitRequest"/>
+                        <Label fx:id="requestStatusLabel" styleClass="field-hint"
+                               wrapText="true"/>
+                    </VBox>
+
+                    <!-- MY EXISTING CONNECTIONS -->
+                    <VBox styleClass="import-card" spacing="12">
+                        <Label text="My existing connections" styleClass="card-title"/>
+                        <ListView fx:id="connectionsList" prefHeight="140"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

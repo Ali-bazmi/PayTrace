@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.paytrace.ui.controllers.MyInvoicesController"
+            fitToWidth="true" fitToHeight="true"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="My Invoices" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label fx:id="subtitleLabel"
+                   text="Invoices issued to you by this vendor"
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- Summary KPI cards -->
+        <HBox spacing="16">
+            <VBox styleClass="kpi-card kpi-blue" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="totalCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Total Invoices" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-orange" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="unpaidCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Unpaid" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-green" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="paidCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Paid" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-red" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="totalOwedLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Total Owed (PKR)" styleClass="kpi-label"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="table-card" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="All Invoices" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↻ Refresh" styleClass="secondary-button"
+                        onAction="#loadInvoices"/>
+            </HBox>
+
+            <TableView fx:id="invoiceTable" prefHeight="380" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="numberCol" text="Invoice #" prefWidth="140"/>
+                    <TableColumn fx:id="descCol" text="Description" prefWidth="240"/>
+                    <TableColumn fx:id="amountCol" text="Amount Due" prefWidth="120"/>
+                    <TableColumn fx:id="balanceCol" text="Remaining" prefWidth="120"/>
+                    <TableColumn fx:id="dueDateCol" text="Due Date" prefWidth="110"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="120"/>
+                </columns>
+                <placeholder>
+                    <Label text="No invoices issued to you by this vendor yet."/>
+                </placeholder>
+            </TableView>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button text="💳 Pay Bill"
+                        styleClass="primary-button"
+                        onAction="#openUploadProof"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="actionStatusLabel" styleClass="field-hint"
+                       wrapText="true"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

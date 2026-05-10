@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ImportController"
+            stylesheets="@../css/paytrace.css"
+            styleClass="dashboard-root">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+            <Label text="PayTrace" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roleLabel" styleClass="nav-role"/>
+            <Button fx:id="backButton" text="← Back to Dashboard"
+                    styleClass="secondary-button" onAction="#goBack"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox styleClass="content-area" spacing="20">
+                <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+                <VBox spacing="4">
+                    <Label text="Import Bank Statement" styleClass="page-title"/>
+                    <Label text="Upload your vendor's bank statement so PayTrace can reconcile incoming payments against issued invoices."
+                           styleClass="page-subtitle" wrapText="true"/>
+                </VBox>
+
+                <VBox styleClass="import-card" spacing="14">
+                    <Label text="🏦  Bank Statement File" styleClass="card-title"/>
+                    <Label text="Supported: .csv, .xls, .xlsx" styleClass="page-subtitle"/>
+                    <Label styleClass="field-hint" wrapText="true"
+                           text="Required columns (in any order): Transaction ID, Sender Account, Amount Paid, Payment Date. Counterparty / payer name is optional."/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="bankFileField"
+                                   promptText="No file selected"
+                                   prefWidth="380" editable="false"/>
+                        <Button text="Browse" styleClass="secondary-button"
+                                onAction="#browseBankFile"/>
+                    </HBox>
+
+                    <Label text="Preview (first 10 rows):" styleClass="section-label"/>
+                    <TableView fx:id="bankPreviewTable" prefHeight="200" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="bankTxnCol"
+                                         text="Transaction ID" prefWidth="130"/>
+                            <TableColumn fx:id="bankSenderCol"
+                                         text="Sender Account" prefWidth="150"/>
+                            <TableColumn fx:id="bankCounterpartyCol"
+                                         text="Counterparty" prefWidth="150"/>
+                            <TableColumn fx:id="bankAmountCol"
+                                         text="Amount Paid" prefWidth="120"/>
+                            <TableColumn fx:id="bankDateCol"
+                                         text="Payment Date" prefWidth="110"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Browse a file to preview data"/>
+                        </placeholder>
+                    </TableView>
+
+                    <Label fx:id="bankStatusLabel"
+                           styleClass="field-hint" wrapText="true"/>
+
+                    <Button text="Import Bank Statement"
+                            styleClass="primary-button" maxWidth="Infinity"
+                            onAction="#importBankStatement"/>
+                </VBox>
+
+                <VBox fx:id="resultsSection" styleClass="import-card" spacing="12"
+                      visible="false" managed="false">
+                    <Label text="Import Results" styleClass="card-title"/>
+                    <HBox spacing="30">
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="successCountLabel" text="0"
+                                   styleClass="kpi-number"/>
+                            <Label text="Records Imported" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="failureCountLabel" text="0"
+                                   styleClass="kpi-number"/>
+                            <Label text="Records Failed" styleClass="kpi-label"/>
+                        </VBox>
+                    </HBox>
+                    <Label fx:id="resultMessageLabel"
+                           styleClass="success-label" wrapText="true"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

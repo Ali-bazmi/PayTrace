@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.RequestServiceController"
+            fitToWidth="true" fitToHeight="true"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+        <VBox spacing="4">
+            <Label text="Request a Service" styleClass="page-title"/>
+            <Label text="Describe the service you need from this vendor." styleClass="page-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="import-card" spacing="14" maxWidth="700">
+            <Label text="Service Name"/>
+            <TextField fx:id="serviceNameField" promptText="e.g. Software development consulting"/>
+            <Label text="Description"/>
+            <TextArea fx:id="descriptionField"
+                      promptText="Describe in detail what you need..."
+                      prefRowCount="6" wrapText="true"/>
+            <Label fx:id="statusLabel" styleClass="field-hint" wrapText="true"/>
+            <HBox spacing="12">
+                <Button text="Submit Request" styleClass="primary-button" onAction="#submitRequest"/>
+                <Button text="Clear Form" styleClass="secondary-button" onAction="#clearForm"/>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="table-card" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="My Past Requests to This Vendor" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↻ Refresh" styleClass="secondary-button" onAction="#loadPastRequests"/>
+            </HBox>
+            <TableView fx:id="pastTable" prefHeight="240" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="pastNameCol"   text="Service"     prefWidth="220"/>
+                    <TableColumn fx:id="pastDescCol"   text="Description" prefWidth="300"/>
+                    <TableColumn fx:id="pastStatusCol" text="Status"      prefWidth="110"/>
+                    <TableColumn fx:id="pastDateCol"   text="Requested"   prefWidth="140"/>
+                </columns>
+                <placeholder><Label text="No past requests to this vendor."/></placeholder>
+            </TableView>
+        </VBox>
+    </VBox>
+</ScrollPane>

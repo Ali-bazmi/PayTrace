@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.DashboardHomeController"
+            fitToWidth="true" fitToHeight="true"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+    <content>
+        <VBox styleClass="content-area" spacing="20">
+
+            <VBox spacing="4">
+                <Label fx:id="pageTitle" text="Dashboard" styleClass="page-title"/>
+                <Label fx:id="pageSubtitle"
+                       text="Reconciliation overview"
+                       styleClass="page-subtitle"/>
+            </VBox>
+
+            <!-- 🔔 Notifications panel — TOP -->
+            <VBox styleClass="table-card" spacing="10">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="🔔 Notifications" styleClass="card-title"/>
+                    <Label fx:id="unreadBadgeLabel" styleClass="error-label"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="✓ Mark All Read" styleClass="secondary-button"
+                            onAction="#markAllNotificationsRead"/>
+                    <Button text="↻" styleClass="secondary-button"
+                            onAction="#refreshNotifications"/>
+                </HBox>
+                <ListView fx:id="notificationsList" minHeight="180.0"
+                          prefHeight="220.0"
+                          maxHeight="300.0"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- KPI cards -->
+            <HBox spacing="14">
+                <VBox styleClass="kpi-card kpi-blue" alignment="CENTER"
+                      spacing="6" HBox.hgrow="ALWAYS">
+                    <Label fx:id="totalInvoicesLabel" text="--" styleClass="kpi-number"/>
+                    <Label fx:id="kpi1Label" text="Total Invoices" styleClass="kpi-label"/>
+                </VBox>
+                <VBox styleClass="kpi-card kpi-green" alignment="CENTER"
+                      spacing="6" HBox.hgrow="ALWAYS">
+                    <Label fx:id="totalPaymentsLabel" text="--" styleClass="kpi-number"/>
+                    <Label fx:id="kpi2Label" text="Payments" styleClass="kpi-label"/>
+                </VBox>
+                <VBox styleClass="kpi-card kpi-purple" alignment="CENTER"
+                      spacing="6" HBox.hgrow="ALWAYS">
+                    <Label fx:id="matchRateLabel" text="--%" styleClass="kpi-number"/>
+                    <Label fx:id="kpi3Label" text="Match Rate" styleClass="kpi-label"/>
+                </VBox>
+                <VBox styleClass="kpi-card kpi-orange" alignment="CENTER"
+                      spacing="6" HBox.hgrow="ALWAYS">
+                    <Label fx:id="unreconciledLabel" text="--" styleClass="kpi-number"/>
+                    <Label fx:id="kpi4Label" text="Unreconciled" styleClass="kpi-label"/>
+                </VBox>
+                <VBox styleClass="kpi-card kpi-red" alignment="CENTER"
+                      spacing="6" HBox.hgrow="ALWAYS">
+                    <Label fx:id="activeAlertsLabel" text="--" styleClass="kpi-number"/>
+                    <Label fx:id="kpi5Label" text="Active Alerts" styleClass="kpi-label"/>
+                </VBox>
+            </HBox>
+
+            <!-- User status table (vendor administrator only) -->
+            <VBox fx:id="userStatusCard" styleClass="table-card" spacing="12"
+                  visible="false" managed="false">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Users of Your Vendor — Payment Status" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="userStatusCountLabel" styleClass="field-hint"/>
+                </HBox>
+                <TableView fx:id="userStatusTable" minHeight="260.0"
+                           prefHeight="320.0"
+                           maxHeight="500.0"
+                           VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="userNameCol" text="User" prefWidth="180"/>
+                        <TableColumn fx:id="userEmailCol" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="userAccountCol" text="Account #" prefWidth="120"/>
+                        <TableColumn fx:id="userInvoicesCol" text="Invoices" prefWidth="80"/>
+                        <TableColumn fx:id="userBilledCol" text="Total Billed" prefWidth="120"/>
+                        <TableColumn fx:id="userPaidCol" text="Paid" prefWidth="100"/>
+                        <TableColumn fx:id="userOwedCol" text="Outstanding" prefWidth="120"/>
+                        <TableColumn fx:id="userOverdueCol" text="Overdue" prefWidth="80"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No users connected to this vendor yet."/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Charts -->
+            <HBox spacing="14">
+                <VBox styleClass="chart-card" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Reconciliation Status" styleClass="card-title"/>
+                    <PieChart fx:id="statusPieChart"
+                              prefHeight="220" legendVisible="true"/>
+                </VBox>
+                <VBox styleClass="chart-card" spacing="12" HBox.hgrow="ALWAYS">
+                    <Label text="Invoice Aging" styleClass="card-title"/>
+                    <BarChart fx:id="agingBarChart"
+                              prefHeight="220" legendVisible="false">
+                        <xAxis><CategoryAxis label="Age Bucket"/></xAxis>
+                        <yAxis><NumberAxis label="Count"/></yAxis>
+                    </BarChart>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.CreateInvoiceController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Create New Invoice" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label fx:id="contextLabel" styleClass="field-hint" text=""/>
+
+            <Label text="Issue an invoice to a connected user. They will be emailed automatically."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="import-card" spacing="14" maxWidth="600">
+
+            <Label text="Select User"/>
+            <ComboBox fx:id="userBox" maxWidth="Infinity"
+                      promptText="Pick from your connected users"/>
+
+            <Label text="Invoice Number"/>
+            <TextField fx:id="invoiceNumberField"
+                       promptText="e.g. INV-2026-0001"/>
+
+            <Label text="Amount Due (PKR)"/>
+            <TextField fx:id="amountField" promptText="e.g. 5000.00"/>
+
+            <Label text="Due Date"/>
+            <DatePicker fx:id="dueDatePicker" maxWidth="Infinity"/>
+
+            <Label text="Description / Service"/>
+            <TextArea fx:id="descriptionField"
+                      promptText="What is this invoice for?"
+                      prefRowCount="3" wrapText="true"/>
+
+            <Label fx:id="statusLabel" styleClass="field-hint" wrapText="true"/>
+
+            <HBox spacing="12">
+                <Button text="Create &amp; Email Invoice"
+                        styleClass="primary-button"
+                        onAction="#createInvoice"/>
+                <Button text="Generate Invoice #"
+                        styleClass="secondary-button"
+                        onAction="#generateInvoiceNumber"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

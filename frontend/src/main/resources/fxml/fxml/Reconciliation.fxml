@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ReconciliationController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Auto Reconciliation Engine" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label fx:id="contextLabel" styleClass="field-hint" text=""/>
+
+            <Label text="Runs three matching strategies sequentially: Account → Date → Partial. Watch the engine work in real time."
+                   styleClass="page-subtitle" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="kpi-card kpi-blue" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="totalInvoicesLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Open Invoices" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-orange" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="totalPaymentsLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Unmatched Payments" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-green" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="matchedLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Matched This Run" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-red" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="refundedLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Overpayments Refunded" styleClass="kpi-label"/>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="import-card" spacing="14">
+            <Label text="Engine Configuration" styleClass="card-title"/>
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="Amount Tolerance (PKR ±):" prefWidth="220"/>
+                <TextField fx:id="amountToleranceField" text="1.00" prefWidth="120"/>
+            </HBox>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="Date Tolerance (± days):" prefWidth="220"/>
+                <TextField fx:id="dateToleranceField" text="7" prefWidth="120"/>
+            </HBox>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button fx:id="runButton" text="▶  Run Reconciliation"
+                    styleClass="primary-button"
+                    onAction="#runReconciliation"/>
+            <Button fx:id="undoButton" text="↶ Undo Last Match"
+                    styleClass="secondary-button"
+                    onAction="#undoLast"
+                    disable="true"/>
+            <Button fx:id="redoButton" text="↷ Redo"
+                    styleClass="secondary-button"
+                    onAction="#redoLast"
+                    disable="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="progressSpinner" visible="false"
+                               prefHeight="28" prefWidth="28"/>
+        </HBox>
+
+        <VBox styleClass="table-card" spacing="10" VBox.vgrow="ALWAYS">
+            <Label text="Engine Log (live)" styleClass="card-title"/>
+            <TextArea fx:id="logArea" editable="false" wrapText="true"
+                      prefRowCount="14" VBox.vgrow="ALWAYS"
+                      style="-fx-font-family: 'Consolas','Monaco',monospace; -fx-font-size: 12px;"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

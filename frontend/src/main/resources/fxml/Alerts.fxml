@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.AlertsController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="System Alerts" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label fx:id="contextLabel" styleClass="field-hint" text=""/>
+
+            <Label text="Monitor and respond to system-generated alerts"
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="kpi-card kpi-red" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="criticalCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Critical" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-orange" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="warningCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Warning" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-blue" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="infoCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Info" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-green" alignment="CENTER"
+                  spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="resolvedCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Resolved" styleClass="kpi-label"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="import-card">
+            <Label text="Show:" styleClass="section-label"/>
+            <ComboBox fx:id="statusFilter" prefWidth="160"/>
+            <ComboBox fx:id="severityFilter" prefWidth="160"/>
+            <Button text="🔍 Apply" styleClass="secondary-button" onAction="#applyFilter"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="↻ Refresh" styleClass="secondary-button" onAction="#loadAlerts"/>
+        </HBox>
+
+        <VBox styleClass="table-card" spacing="12">
+            <Label text="Alerts" styleClass="card-title"/>
+            <TableView fx:id="alertsTable" prefHeight="420" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="severityCol" text="Severity" prefWidth="100"/>
+                    <TableColumn fx:id="typeCol" text="Type" prefWidth="160"/>
+                    <TableColumn fx:id="descCol" text="Description" prefWidth="340"/>
+                    <TableColumn fx:id="ageCol" text="Age (days)" prefWidth="100"/>
+                    <TableColumn fx:id="statusAlertCol" text="Status" prefWidth="120"/>
+                </columns>
+                <placeholder>
+                    <Label text="No alerts match the current filter"/>
+                </placeholder>
+            </TableView>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button text="✓ Mark Reviewed" styleClass="primary-button"
+                        onAction="#markReviewed"/>
+                <Button text="✗ Dismiss" styleClass="secondary-button"
+                        onAction="#dismissAlert"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="alertStatusLabel" styleClass="field-hint" wrapText="true"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.paytrace.ui.controllers.LoginController"
+      styleClass="login-root"
+      stylesheets="@../css/paytrace.css"
+      minHeight="600" minWidth="900">
+
+    <!-- ═══════ LEFT BRANDING PANEL (35%) ═══════ -->
+    <VBox styleClass="brand-panel" spacing="0" HBox.hgrow="NEVER">
+
+        <Label text="PayTrace" styleClass="brand-panel-title">
+            <VBox.margin><Insets bottom="10"/></VBox.margin>
+        </Label>
+
+        <Label text="Multivendor Payment Reconciliation Platform"
+               styleClass="brand-panel-tagline" wrapText="true">
+            <VBox.margin><Insets bottom="32"/></VBox.margin>
+        </Label>
+
+        <HBox styleClass="brand-divider" maxWidth="Infinity">
+            <VBox.margin><Insets bottom="28"/></VBox.margin>
+        </HBox>
+
+        <Label text="✦  Automated invoice reconciliation"
+               styleClass="brand-feature-item">
+            <VBox.margin><Insets bottom="14"/></VBox.margin>
+        </Label>
+        <Label text="✦  Multi-vendor payment tracking"
+               styleClass="brand-feature-item">
+            <VBox.margin><Insets bottom="14"/></VBox.margin>
+        </Label>
+        <Label text="✦  Real-time alerts &amp; notifications"
+               styleClass="brand-feature-item">
+            <VBox.margin><Insets bottom="14"/></VBox.margin>
+        </Label>
+        <Label text="✦  Role-based access control"
+               styleClass="brand-feature-item">
+            <VBox.margin><Insets bottom="14"/></VBox.margin>
+        </Label>
+        <Label text="✦  Detailed financial reports"
+               styleClass="brand-feature-item"/>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <Label text="© 2025 PayTrace · Secure &amp; Reliable"
+               styleClass="brand-footer"/>
+    </VBox>
+
+    <!-- ═══════ RIGHT FORM PANEL (65%) ═══════ -->
+    <ScrollPane fitToWidth="true" fitToHeight="true"
+                hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                styleClass="content-scroll" HBox.hgrow="ALWAYS">
+        <content>
+            <VBox styleClass="form-panel" alignment="CENTER" spacing="0" minHeight="600">
+
+                <Label text="Welcome back" styleClass="page-title">
+                    <VBox.margin><Insets bottom="6"/></VBox.margin>
+                </Label>
+                <Label text="Sign in to your account to continue" styleClass="page-subtitle">
+                    <VBox.margin><Insets bottom="36"/></VBox.margin>
+                </Label>
+
+                <VBox styleClass="login-card" spacing="18" maxWidth="400" minWidth="300">
+
+                    <VBox spacing="6">
+                        <Label text="Login as" styleClass="section-label"/>
+                        <ComboBox fx:id="accountTypeBox" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Email" styleClass="section-label"/>
+                        <TextField fx:id="emailField" promptText="you@example.com" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="6">
+                        <Label text="Password" styleClass="section-label"/>
+                        <PasswordField fx:id="passwordField" promptText="Enter password" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox fx:id="adminCodeBox" spacing="6">
+                        <Label text="Your Vendor Code (4 digits)" styleClass="section-label"/>
+                        <TextField fx:id="adminCodeField" promptText="Enter 4-digit code" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox fx:id="userCodeBox" spacing="6">
+                        <Label text="Option 1 — I have a code" styleClass="section-label"/>
+                        <TextField fx:id="userCodeField" promptText="Enter 4-digit code" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox fx:id="userRequestBox" spacing="6">
+                        <Label text="— OR —" styleClass="field-hint"/>
+                        <Label text="Option 2 — Request access to a vendor" styleClass="section-label"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="requestTargetBox" maxWidth="Infinity"
+                                      HBox.hgrow="ALWAYS" promptText="Pick a vendor"/>
+                        </HBox>
+                    </VBox>
+
+                    <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+                    <Button fx:id="loginButton" text="Sign In"
+                            styleClass="primary-button" maxWidth="Infinity">
+                        <VBox.margin><Insets top="4"/></VBox.margin>
+                    </Button>
+
+                    <HBox alignment="CENTER" spacing="6">
+                        <Label text="New here?" styleClass="field-hint"/>
+                        <Hyperlink fx:id="registerLink" text="Create account"/>
+                    </HBox>
+
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+
+</HBox>

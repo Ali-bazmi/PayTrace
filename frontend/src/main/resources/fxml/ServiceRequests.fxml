@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ServiceRequestsController"
+            fitToWidth="true" fitToHeight="true"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+        <VBox spacing="4">
+            <Label text="Service Requests" styleClass="page-title"/>
+            <Label text="Review pending service requests from users. Send a price quote or reject."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="16">
+            <VBox styleClass="kpi-card kpi-blue" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="pendingCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Pending" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-green" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="quotedCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Quoted" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-orange" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="acceptedCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Accepted" styleClass="kpi-label"/>
+            </VBox>
+            <VBox styleClass="kpi-card kpi-red" alignment="CENTER" spacing="6" HBox.hgrow="ALWAYS">
+                <Label fx:id="rejectedCountLabel" text="0" styleClass="kpi-number"/>
+                <Label text="Rejected" styleClass="kpi-label"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="import-card">
+            <Label text="Show:" styleClass="section-label"/>
+            <ComboBox fx:id="filterBox" prefWidth="180"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="↻ Refresh" styleClass="secondary-button" onAction="#loadRequests"/>
+        </HBox>
+
+        <VBox styleClass="table-card" spacing="12">
+            <Label text="Requests" styleClass="card-title"/>
+            <TableView fx:id="requestsTable" prefHeight="350" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="userCol"    text="User"        prefWidth="200"/>
+                    <TableColumn fx:id="serviceCol" text="Service"     prefWidth="200"/>
+                    <TableColumn fx:id="descCol"    text="Description" prefWidth="280"/>
+                    <TableColumn fx:id="statusCol"  text="Status"      prefWidth="100"/>
+                    <TableColumn fx:id="dateCol"    text="Requested"   prefWidth="140"/>
+                </columns>
+                <placeholder><Label text="No service requests match the filter."/></placeholder>
+            </TableView>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button text="💲 Send Quote..." styleClass="primary-button" onAction="#openQuoteDialog"/>
+                <Button text="✗ Reject Selected" styleClass="secondary-button" onAction="#rejectSelected"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" styleClass="field-hint" wrapText="true"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

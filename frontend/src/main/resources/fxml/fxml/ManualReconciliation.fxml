@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ManualReconciliationController"
+            fitToWidth="true"
+            fitToHeight="false"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Manual Reconciliation" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label fx:id="contextLabel" styleClass="field-hint" text=""/>
+
+            <Label text="Cross-check unmatched items by hand: account, date, amount."
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="🔔 Run Due-Date Warning Check" styleClass="primary-button"
+                    onAction="#runDueDateCheck"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dueDateStatusLabel" styleClass="field-hint" wrapText="true"/>
+        </HBox>
+
+        <HBox spacing="20" VBox.vgrow="ALWAYS">
+            <VBox styleClass="table-card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="Open Invoices" styleClass="card-title"/>
+                <TableView fx:id="invoiceTable" VBox.vgrow="ALWAYS" prefHeight="320">
+                    <columns>
+                        <TableColumn fx:id="invNumCol" text="Invoice #" prefWidth="120"/>
+                        <TableColumn fx:id="invUserCol" text="User" prefWidth="140"/>
+                        <TableColumn fx:id="invAmountCol" text="Remaining" prefWidth="110"/>
+                        <TableColumn fx:id="invDateCol" text="Created" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox styleClass="table-card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="Unmatched Payments" styleClass="card-title"/>
+                <TableView fx:id="paymentTable" VBox.vgrow="ALWAYS" prefHeight="320">
+                    <columns>
+                        <TableColumn fx:id="payTxnCol" text="Txn ID" prefWidth="110"/>
+                        <TableColumn fx:id="paySenderCol" text="From Account" prefWidth="130"/>
+                        <TableColumn fx:id="payAmountCol" text="Amount" prefWidth="100"/>
+                        <TableColumn fx:id="payDateCol" text="Date" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+
+        <VBox styleClass="import-card" spacing="12">
+            <Label text="Cross-Check &amp; Match" styleClass="card-title"/>
+            <HBox spacing="30">
+                <VBox spacing="4" alignment="CENTER">
+                    <Label fx:id="checkAccountLabel" text="—" styleClass="kpi-number"/>
+                    <Label text="Account Match" styleClass="kpi-label"/>
+                </VBox>
+                <VBox spacing="4" alignment="CENTER">
+                    <Label fx:id="checkAmountLabel" text="—" styleClass="kpi-number"/>
+                    <Label text="Amount Match" styleClass="kpi-label"/>
+                </VBox>
+                <VBox spacing="4" alignment="CENTER">
+                    <Label fx:id="checkDateLabel" text="—" styleClass="kpi-number"/>
+                    <Label text="Date Match" styleClass="kpi-label"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="12">
+                <Button text="✓ Confirm Manual Match" styleClass="primary-button"
+                        onAction="#confirmManualMatch"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="manualStatusLabel" styleClass="field-hint" wrapText="true"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

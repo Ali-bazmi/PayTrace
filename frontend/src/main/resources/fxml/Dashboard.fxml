@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.DashboardController"
+            stylesheets="@../css/paytrace.css"
+            styleClass="dashboard-root">
+
+    <!-- ═══════ TOP BAR (always visible) ═══════ -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label text="PayTrace" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roleLabel" styleClass="nav-role"/>
+            <Label fx:id="welcomeLabel" styleClass="nav-user"/>
+            <Button fx:id="logoutButton" text="Logout" styleClass="logout-button"
+                    onAction="#handleLogout"/>
+        </HBox>
+    </top>
+
+    <!-- ═══════ SIDEBAR (always visible) ═══════ -->
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    styleClass="content-scroll">
+            <content>
+                <VBox styleClass="sidebar" spacing="4" minWidth="220" prefWidth="230">
+                    <Label text="MAIN MENU" styleClass="sidebar-section"/>
+                    <Button text="🏠  Dashboard"
+                            maxWidth="Infinity" styleClass="nav-button-active"
+                            onAction="#goToDashboard"/>
+                    <Button text="📊  Reports"
+                            maxWidth="Infinity" styleClass="nav-button"
+                            onAction="#goToReports"/>
+
+                    <VBox fx:id="accountantMenu" spacing="4">
+                        <Label text="OPERATIONS" styleClass="sidebar-section"/>
+                        <Button text="🧾  Auto Reconciliation"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToReconciliation"/>
+                        <Button text="✋  Manual Reconciliation"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToManualReconciliation"/>
+                        <Button text="🔔  Alerts"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToAlerts"/>
+                    </VBox>
+
+                    <VBox fx:id="adminMenu" spacing="4">
+                        <Label text="ADMINISTRATION" styleClass="sidebar-section"/>
+                        <Button text="📨  Connection Requests"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToConnectionRequests"/>
+                        <Button text="📨  Service Requests"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToServiceRequests"/>
+                    </VBox>
+
+                    <VBox fx:id="userMenu" spacing="4">
+                        <Label text="MY ACCOUNT" styleClass="sidebar-section"/>
+                        <Button text="📋  My Invoices"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToMyInvoices"/>
+                        <Button text="🛠  Request a Service"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToRequestService"/>
+                        <Button text="💬  My Quotes"
+                                maxWidth="Infinity" styleClass="nav-button"
+                                onAction="#goToMyQuotes"/>
+
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <!-- ═══════ CENTER: SWAPPABLE CONTENT PANE ═══════ -->
+    <center>
+        <StackPane fx:id="contentPane" styleClass="content-scroll"/>
+    </center>
+</BorderPane>

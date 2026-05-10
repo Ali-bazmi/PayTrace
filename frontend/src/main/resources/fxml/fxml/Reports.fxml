@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ReportsController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Reports" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label text="Generate reconciliation, audit, and aging reports"
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="import-card" spacing="14">
+            <Label text="1.  Report Type" styleClass="card-title"/>
+            <ComboBox fx:id="reportTypeBox" prefWidth="400"/>
+        </VBox>
+
+        <VBox styleClass="import-card" spacing="14">
+            <Label text="2.  Parameters" styleClass="card-title"/>
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="From Date:" prefWidth="150"/>
+                <DatePicker fx:id="fromDatePicker" prefWidth="200"/>
+            </HBox>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="To Date:" prefWidth="150"/>
+                <DatePicker fx:id="toDatePicker" prefWidth="200"/>
+            </HBox>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="Vendor Filter (optional):" prefWidth="150"/>
+                <TextField fx:id="vendorFilterField"
+                           promptText="Leave blank for all vendors"
+                           prefWidth="300"/>
+            </HBox>
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <Label text="Output Format:" prefWidth="150"/>
+                <ComboBox fx:id="formatBox" prefWidth="200"/>
+            </HBox>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button text="📄 Generate Report" styleClass="primary-button"
+                    onAction="#generateReport"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="reportSpinner" visible="false"
+                               prefHeight="28" prefWidth="28"/>
+        </HBox>
+
+        <VBox fx:id="resultsSection" styleClass="import-card" spacing="12"
+              visible="false" managed="false">
+            <Label text="Report Preview" styleClass="card-title"/>
+            <TextArea fx:id="previewArea" prefHeight="280" wrapText="true"
+                      editable="false"/>
+            <HBox spacing="12">
+                <Button text="💾 Save to File" styleClass="primary-button"
+                        onAction="#saveReport"/>
+                <Label fx:id="reportStatusLabel" styleClass="field-hint" wrapText="true"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

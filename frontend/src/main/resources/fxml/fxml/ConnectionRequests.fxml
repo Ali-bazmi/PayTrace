@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.ConnectionRequestsController"
+            fitToWidth="true"
+            fitToHeight="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            styleClass="content-scroll"
+            stylesheets="@../css/paytrace.css">
+
+    <VBox styleClass="content-area" spacing="20">
+        <padding>
+            <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+        </padding>
+
+        <VBox spacing="4">
+            <Label text="Connection Requests" styleClass="page-title"/>
+            <Label fx:id="roleLabel" styleClass="field-hint" text=""/>
+            <Label fx:id="contextLabel" styleClass="field-hint" text=""/>
+
+            <Label text="Review and approve users requesting access"
+                   styleClass="page-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="table-card" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Pending Requests" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="↻ Refresh" styleClass="secondary-button"
+                        onAction="#refresh"/>
+            </HBox>
+
+            <TableView fx:id="requestsTable" prefHeight="380" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="userCol" text="User" prefWidth="200"/>
+                    <TableColumn fx:id="addressCol" text="Address" prefWidth="180"/>
+                    <TableColumn fx:id="jobCol" text="Job" prefWidth="130"/>
+                    <TableColumn fx:id="phoneCol" text="Phone" prefWidth="120"/>
+                    <TableColumn fx:id="acctCol" text="Account #" prefWidth="120"/>
+                    <TableColumn fx:id="dateCol" text="Requested" prefWidth="140"/>
+                </columns>
+                <placeholder>
+                    <Label text="No pending requests"/>
+                </placeholder>
+            </TableView>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Button text="✓ Approve Selected" styleClass="primary-button"
+                        onAction="#approveSelected"/>
+                <Button text="✗ Reject Selected" styleClass="secondary-button"
+                        onAction="#rejectSelected"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="statusLabel" styleClass="field-hint" wrapText="true"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.InvoiceApprovalController"
+            stylesheets="@../css/paytrace.css">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="PayTrace" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roleLabel" styleClass="nav-role"/>
+            <Button fx:id="backButton" text="← Back to Dashboard"
+                    styleClass="secondary-button" onAction="#goBack"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox styleClass="content-area" spacing="20">
+
+                <VBox spacing="4">
+                    <Label text="Invoice Approval Queue" styleClass="page-title"/>
+                    <Label text="Review, approve, hold or reject pending invoices (Admin only)"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <HBox spacing="16">
+                    <VBox styleClass="kpi-card kpi-blue" alignment="CENTER"
+                          spacing="6" HBox.hgrow="ALWAYS">
+                        <Label fx:id="pendingCountLabel" text="0" styleClass="kpi-number"/>
+                        <Label text="Pending Approval" styleClass="kpi-label"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card kpi-green" alignment="CENTER"
+                          spacing="6" HBox.hgrow="ALWAYS">
+                        <Label fx:id="approvedTodayLabel" text="0" styleClass="kpi-number"/>
+                        <Label text="Approved Today" styleClass="kpi-label"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card kpi-orange" alignment="CENTER"
+                          spacing="6" HBox.hgrow="ALWAYS">
+                        <Label fx:id="onHoldCountLabel" text="0" styleClass="kpi-number"/>
+                        <Label text="On Hold" styleClass="kpi-label"/>
+                    </VBox>
+                    <VBox styleClass="kpi-card kpi-red" alignment="CENTER"
+                          spacing="6" HBox.hgrow="ALWAYS">
+                        <Label fx:id="rejectedCountLabel" text="0" styleClass="kpi-number"/>
+                        <Label text="Rejected" styleClass="kpi-label"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="import-card">
+                    <Label text="View:" styleClass="section-label"/>
+                    <ComboBox fx:id="statusFilter" prefWidth="200"/>
+                    <TextField fx:id="searchField"
+                               promptText="Search by invoice # or vendor..."
+                               prefWidth="280"/>
+                    <Button text="🔍 Apply" styleClass="secondary-button"
+                            onAction="#applyFilter"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="resultCountLabel" styleClass="field-hint"/>
+                </HBox>
+
+                <VBox styleClass="table-card" spacing="12">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Invoices" styleClass="card-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Select rows then use action buttons below"
+                               styleClass="field-hint"/>
+                    </HBox>
+
+                    <TableView fx:id="invoiceTable" prefHeight="380" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="selectCol" text="☑" prefWidth="40"/>
+                            <TableColumn fx:id="invoiceNumCol" text="Invoice #" prefWidth="140"/>
+                            <TableColumn fx:id="vendorCol" text="Vendor" prefWidth="180"/>
+                            <TableColumn fx:id="amountCol" text="Amount Due (PKR)" prefWidth="150"/>
+                            <TableColumn fx:id="dueDateCol" text="Due Date" prefWidth="110"/>
+                            <TableColumn fx:id="statusCol" text="Status" prefWidth="140"/>
+                            <TableColumn fx:id="daysSinceCol" text="Days Pending" prefWidth="110"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No invoices match the current filter"/>
+                        </placeholder>
+                    </TableView>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Button text="✓ Approve Selected" styleClass="primary-button"
+                                onAction="#batchApprove"/>
+                        <Button text="⏸ Hold Selected" styleClass="secondary-button"
+                                onAction="#holdSelected"/>
+                        <Button text="✗ Reject Selected" styleClass="secondary-button"
+                                onAction="#rejectSelected"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="↻ Refresh" styleClass="secondary-button"
+                                onAction="#refreshTable"/>
+                    </HBox>
+
+                    <Label fx:id="statusMessageLabel" styleClass="field-hint" wrapText="true"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

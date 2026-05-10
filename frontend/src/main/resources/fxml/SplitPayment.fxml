@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.paytrace.ui.controllers.SplitPaymentController"
+            stylesheets="@../css/paytrace.css">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="16">
+            <Label text="PayTrace" styleClass="nav-brand"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="roleLabel" styleClass="nav-role"/>
+            <Button text="← Back to Manual Reconciliation"
+                    styleClass="secondary-button" onAction="#goBack"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="content-scroll">
+            <VBox styleClass="content-area" spacing="20">
+
+                <VBox spacing="4">
+                    <Label text="Split Payment Across Invoices" styleClass="page-title"/>
+                    <Label text="Allocate a single payment to multiple outstanding invoices"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <VBox styleClass="import-card" spacing="12">
+                    <Label text="Payment Details" styleClass="card-title"/>
+                    <HBox spacing="30">
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="paymentTxnLabel" text="--" styleClass="kpi-number"/>
+                            <Label text="Transaction ID" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="paymentVendorLabel" text="--" styleClass="kpi-number"/>
+                            <Label text="Vendor" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="paymentAmountLabel" text="--" styleClass="kpi-number"/>
+                            <Label text="Total Amount" styleClass="kpi-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <VBox styleClass="table-card" spacing="12">
+                    <Label text="Allocations — edit 'Allocated' column" styleClass="card-title"/>
+                    <TableView fx:id="allocationTable" prefHeight="320" editable="true" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="allocInvoiceCol" text="Invoice #" prefWidth="130"/>
+                            <TableColumn fx:id="allocVendorCol" text="Vendor" prefWidth="160"/>
+                            <TableColumn fx:id="allocOutstandingCol" text="Outstanding" prefWidth="130"/>
+                            <TableColumn fx:id="allocAmountCol" text="Allocated" prefWidth="150"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No matching invoices for this vendor"/>
+                        </placeholder>
+                    </TableView>
+
+                    <HBox spacing="30" alignment="CENTER_LEFT">
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="totalAllocatedLabel" text="0.00" styleClass="kpi-number"/>
+                            <Label text="Total Allocated" styleClass="kpi-label"/>
+                        </VBox>
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="residualLabel" text="0.00" styleClass="kpi-number"/>
+                            <Label text="Residual" styleClass="kpi-label"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button text="Recalculate" styleClass="secondary-button" onAction="#recalculate"/>
+                    <Button text="Apply Split" styleClass="primary-button" onAction="#applySplit"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="splitStatusLabel" styleClass="field-hint" wrapText="true"/>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
